@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Panther</title>
+    <meta name="description" content="The page you were looking for could not be found." />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("panther-theme");
+          if (t === "dark" || (t === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      .not-found {
+        min-height: calc(100vh - var(--nav-h) - 2rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem var(--site-margin);
+      }
+      .not-found-inner { max-width: 34rem; }
+      .not-found .code-num {
+        font-family: var(--font-serif);
+        font-size: clamp(5rem, 22vw, 9rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+      .not-found h1 {
+        font-family: var(--font-serif);
+        font-size: var(--fs-display-m);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+        text-wrap: balance;
+      }
+      .not-found p {
+        font-size: var(--fs-paragraph-m);
+        color: var(--text-secondary);
+        line-height: 1.55;
+        margin-bottom: 2rem;
+      }
+      .not-found .hero-cta { justify-content: center; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <div class="site-nav" data-site-nav role="banner">
+        <div class="u-container nav-bar">
+          <a class="nav-logo" href="index.html" aria-label="Panther home">
+            <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="28" height="28">
+              <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+              <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+              <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+              <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+            </svg>
+            <span class="wordmark">Panther</span>
+          </a>
+          <nav class="nav-desktop" role="navigation" aria-label="Primary">
+            <ul class="nav-links">
+              <li class="nav-item"><a class="nav-link" href="docs.html">Docs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+            <div class="nav-actions">
+              <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <a class="btn btn-primary" href="docs.html">Get Started</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <main>
+        <section class="not-found">
+          <div class="not-found-inner">
+            <div class="code-num">404</div>
+            <h1>This page wandered off the signal graph.</h1>
+            <p>The page you're looking for doesn't exist or has moved. Let's get you back on track.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="index.html">Back home <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-secondary" href="docs.html">Read the docs</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="u-container">
+          <div class="footer-bottom" style="border-top: none; margin-top: 0; padding-top: 0;">
+            <span>© <span data-year>2026</span> Panther — MIT Licensed.</span>
+            <span>Static site · GitHub Pages</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="js/effects.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

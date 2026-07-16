@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panther — Reactive state for TypeScript</title>
+    <meta
+      name="description"
+      content="Panther is a lightweight, type-safe, framework-agnostic reactive state library. Fine-grained signals under 2KB, zero dependencies, built-in devtools."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta property="og:title" content="Panther — Reactive state for TypeScript" />
+    <meta property="og:description" content="Fine-grained signals under 2KB. Type-safe, zero-config, framework-agnostic." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("panther-theme");
+          if (t === "dark" || (t === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#footer">Skip to footer</a>
+
+    <div class="page-wrap">
+      <!-- ========== NAV ========== -->
+      <div class="site-nav" data-site-nav role="banner">
+        <div class="u-container nav-bar">
+          <a class="nav-logo" href="index.html" aria-label="Panther home">
+            <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="28" height="28">
+              <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+              <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+              <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+              <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+            </svg>
+            <span class="wordmark">Panther</span>
+          </a>
+
+          <nav class="nav-desktop" role="navigation" aria-label="Primary">
+            <ul class="nav-links">
+              <li class="nav-item">
+                <a class="nav-link" href="docs.html" aria-current="page">Docs</a>
+              </li>
+              <li class="nav-item" data-nav-dropdown>
+                <button type="button" class="nav-trigger" data-nav-trigger aria-expanded="false" aria-haspopup="true">
+                  Resources
+                  <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="nav-dropdown-panel" role="menu">
+                  <div class="nav-dropdown-label">Learn</div>
+                  <a class="nav-dropdown-link" href="docs.html">Documentation<span class="desc">Guides, concepts &amp; API</span></a>
+                  <a class="nav-dropdown-link" href="docs.html#examples">Examples<span class="desc">Real-world patterns</span></a>
+                  <a class="nav-dropdown-link" href="docs.html#api">API Reference<span class="desc">Every function &amp; type</span></a>
+                  <a class="nav-dropdown-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog<span class="desc">What's new</span></a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a>
+              </li>
+            </ul>
+            <div class="nav-actions">
+              <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <a class="btn btn-primary" href="docs.html#getting-started">Get Started</a>
+            </div>
+          </nav>
+
+          <div class="mobile-row">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="nav-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-mobile-panel" id="mobile-nav-panel" data-mobile-panel hidden aria-hidden="true">
+          <a class="mobile-link" href="docs.html">Docs <span class="chev">→</span></a>
+          <a class="mobile-link" href="docs.html#examples">Examples <span class="chev">→</span></a>
+          <a class="mobile-link" href="docs.html#api">API Reference <span class="chev">→</span></a>
+          <a class="mobile-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub <span class="chev">→</span></a>
+          <div class="mobile-actions">
+            <a class="btn btn-primary" href="docs.html#getting-started">Get Started</a>
+            <a class="btn btn-secondary" href="https://github.com/panther114/panther" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <main id="main">
+        <!-- ========== HERO ========== -->
+        <header class="hero">
+          <div class="u-container">
+            <div class="hero-grid">
+              <div class="hero-content">
+                <a class="badge" href="https://github.com/panther114/panther" target="_blank" rel="noopener" data-reveal>
+                  <span class="pill">v2.0</span>
+                  Async signals are here
+                  <span class="arr" aria-hidden="true">→</span>
+                </a>
+                <h1 data-reveal data-reveal-delay="1">
+                  Build reactive interfaces <em>without</em> the boilerplate.
+                </h1>
+                <p class="hero-lead" data-reveal data-reveal-delay="2">
+                  Panther is a lightweight, type-safe state library built on fine-grained
+                  signals. Under 2KB, zero dependencies, and works with any framework — or
+                  no framework at all.
+                </p>
+                <div class="hero-cta" data-reveal data-reveal-delay="3">
+                  <a class="btn btn-primary" href="docs.html#getting-started">
+                    Get Started <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a class="btn btn-secondary" href="https://github.com/panther114/panther" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12 11.5 11.5 0 0 0 8.3 23c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+                    View on GitHub
+                  </a>
+                </div>
+              </div>
+
+              <div class="hero-code" data-reveal data-reveal-delay="2">
+                <div class="code">
+                  <div class="code-header">
+                    <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="code-tabs">
+                      <span class="code-tab is-active">counter.ts</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy data-copy-target="hero-snippet" aria-label="Copy code">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span class="copy-label">Copy</span>
+                    </button>
+                  </div>
+                  <pre><code class="language-typescript" id="hero-snippet">import { signal, computed, effect } from '@panther/core'
+
+const count = signal(0)
+const doubled = computed(() => count() * 2)
+
+// runs whenever `count` changes
+effect(() => console.log(`doubled is ${doubled()}`))
+
+count.set(5) // logs: doubled is 10
+count.update(n => n + 1) // logs: doubled is 12</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats" data-reveal data-reveal-delay="4" style="margin-top: 3.5rem">
+              <div class="stat">
+                <span class="stat-num">1.8KB</span>
+                <span class="stat-label">Gzipped</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">0</span>
+                <span class="stat-label">Dependencies</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Type-safe</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">MIT</span>
+                <span class="stat-label">Licensed</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ========== FEATURES ========== -->
+        <section class="section" aria-labelledby="features-title">
+          <div class="u-container">
+            <div class="section-head" data-reveal>
+              <span class="eyebrow">Why Panther</span>
+              <h2 id="features-title">Everything you need. Nothing you don't.</h2>
+              <p>
+                A focused reactive core that stays out of your way. No build step required,
+                no provider hell, no ceremony — just signals that update exactly what changes.
+              </p>
+            </div>
+
+            <div class="features-grid">
+              <article class="feature-card" data-reveal data-reveal-delay="1">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <h3>Type-safe by design</h3>
+                <p>Full TypeScript inference out of the box. State, computed values, and effects are all statically typed — no manual annotations needed.</p>
+              </article>
+
+              <article class="feature-card" data-reveal data-reveal-delay="2">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <h3>Fine-grained reactive</h3>
+                <p>Signals track dependencies automatically and update only what changes. No virtual DOM diffing, no wasted renders.</p>
+              </article>
+
+              <article class="feature-card" data-reveal data-reveal-delay="3">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.91 8.84 8.56 2.23a1.93 1.93 0 0 0-1.66 0L2.6 4.45a1.93 1.93 0 0 0 0 3.42l12.35 6.61a1.93 1.93 0 0 0 1.66 0l3.3-1.76 1.65-.88a.48.48 0 0 0 0-.86z"/><path d="m3.79 9.13 11.16 5.97a1.93 1.93 0 0 0 1.66 0l3.06-1.63"/><path d="m3.79 14.02 11.16 5.97a1.93 1.93 0 0 0 1.66 0l3.06-1.63"/></svg>
+                </span>
+                <h3>Tiny footprint</h3>
+                <p>1.8KB gzipped with zero runtime dependencies. Ships a single file that runs in every modern browser and Node.</p>
+              </article>
+
+              <article class="feature-card" data-reveal data-reveal-delay="1">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="18" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <h3>Zero config</h3>
+                <p>Import and go. No providers, no context wrappers, no build setup. Panther works in plain HTML, bundlers, and SSR alike.</p>
+              </article>
+
+              <article class="feature-card" data-reveal data-reveal-delay="2">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+                </span>
+                <h3>Framework-agnostic</h3>
+                <p>Use signals directly or wire them into React, Vue, Svelte, Solid, or vanilla JS. Official adapters for the popular frameworks.</p>
+              </article>
+
+              <article class="feature-card" data-reveal data-reveal-delay="3">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+                </span>
+                <h3>DevTools built-in</h3>
+                <p>Time-travel debugging, dependency graphs, and signal inspection. Understand exactly how your state flows at runtime.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== QUICK START ========== -->
+        <section class="section section--alt" aria-labelledby="qs-title">
+          <div class="u-container">
+            <div class="section-head" data-reveal>
+              <span class="eyebrow">Quick Start</span>
+              <h2 id="qs-title">Up and running in three steps.</h2>
+              <p>No boilerplate, no configuration files. Install, import, and your state is reactive.</p>
+            </div>
+
+            <div class="qs-grid" style="max-width: 52rem">
+              <div class="qs-step" data-reveal>
+                <span class="qs-num">1</span>
+                <div class="qs-body">
+                  <h3>Install</h3>
+                  <p>Add Panther to your project with your preferred package manager.</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">bash</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="install-snippet" aria-label="Copy install command">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-bash" id="install-snippet">npm install @panther/core</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qs-step" data-reveal data-reveal-delay="1">
+                <span class="qs-num">2</span>
+                <div class="qs-body">
+                  <h3>Create a signal</h3>
+                  <p>A signal holds a value and tracks who reads it. Call it to read, <code>.set()</code> to write.</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">store.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="create-snippet" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="create-snippet">import { signal } from '@panther/core'
+
+export const todos = signal&lt;Todo[]&gt;([])
+export const filter = signal&lt;'all' | 'active' | 'done'&gt;('all')</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qs-step" data-reveal data-reveal-delay="2">
+                <span class="qs-num">3</span>
+                <div class="qs-body">
+                  <h3>Derive &amp; react</h3>
+                  <p>Computed values stay in sync automatically. Effects run whenever their dependencies change.</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">derived.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="derive-snippet" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="derive-snippet">import { computed, effect } from '@panther/core'
+import { todos, filter } from './store'
+
+const visible = computed(() => {
+  const f = filter()
+  return todos().filter(t =>
+    f === 'all' ? true : f === 'active' ? !t.done : t.done
+  )
+})
+
+effect(() => render(visible()))
+todos.set([...todos(), { id: 1, text: 'Ship it', done: false }])</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MISSION / FEATURED ========== -->
+        <section class="section" aria-labelledby="mission-title">
+          <div class="u-container">
+            <div class="mission-grid">
+              <h2 id="mission-title" class="mission-headline" data-reveal>
+                State that's simple to reason about, no matter how large your app grows.
+              </h2>
+              <ul class="article-list" aria-label="Documentation sections" data-reveal data-reveal-delay="1">
+                <li>
+                  <a class="article-row" href="docs.html#getting-started">
+                    <h3>Getting Started Guide</h3>
+                    <span class="meta"><span class="tag">Guide</span><span class="chev" aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="article-row" href="docs.html#core-concepts">
+                    <h3>Core Concepts: Signals, Computed &amp; Effects</h3>
+                    <span class="meta"><span class="tag">Concepts</span><span class="chev" aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="article-row" href="docs.html#api">
+                    <h3>API Reference</h3>
+                    <span class="meta"><span class="tag">Reference</span><span class="chev" aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="article-row" href="docs.html#examples">
+                    <h3>Real-world Examples &amp; Patterns</h3>
+                    <span class="meta"><span class="tag">Examples</span><span class="chev" aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="article-row" href="docs.html#faq">
+                    <h3>Migrating from Redux &amp; Zustand — FAQ</h3>
+                    <span class="meta"><span class="tag">FAQ</span><span class="chev" aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== CTA BAND ========== -->
+        <div class="section-space--s" aria-hidden="true"></div>
+        <section class="cta-band" aria-labelledby="cta-title" data-reveal>
+          <h2 id="cta-title">Start building reactive interfaces today.</h2>
+          <p>One install, zero config. Have a signal running in under a minute.</p>
+          <div class="hero-cta">
+            <a class="btn btn-on-dark" href="docs.html#getting-started">
+              Read the docs <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" style="color: var(--text-on-dark); border-color: rgba(250,249,245,0.3)" href="https://github.com/panther114/panther" target="_blank" rel="noopener">
+              Star on GitHub
+            </a>
+          </div>
+        </section>
+        <div class="section-space--m" aria-hidden="true"></div>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer" class="site-footer">
+        <div class="u-container">
+          <div class="footer-brand">
+            <div>
+              <a class="nav-logo" href="index.html" aria-label="Panther home">
+                <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="32" height="32">
+                  <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+                  <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+                  <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+                  <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+                </svg>
+                <span class="wordmark">Panther</span>
+              </a>
+              <p class="footer-copy">© <span data-year>2026</span> Panther. MIT Licensed.</p>
+            </div>
+            <div class="footer-social">
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12 11.5 11.5 0 0 0 8.3 23c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+              </a>
+              <a href="https://www.npmjs.com/package/@panther/core" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h20v8H2zM12 9.5v5.2l-1.6.4V11L7 11.6v3.1l-5 .7V9.5h10zm10 0v5.9l-4.6.7V11l-3.4.5v4.7l-1.6.2V9.5H22z"/></svg>
+              </a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h4>Documentation</h4>
+              <a href="docs.html">Introduction</a>
+              <a href="docs.html#getting-started">Getting Started</a>
+              <a href="docs.html#core-concepts">Core Concepts</a>
+              <a href="docs.html#api">API Reference</a>
+              <a href="docs.html#examples">Examples</a>
+              <a href="docs.html#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+              <h4>Resources</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog</a>
+              <a href="https://github.com/panther114/panther/issues" target="_blank" rel="noopener">Issue Tracker</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+            <div class="footer-col">
+              <h4>Adapters</h4>
+              <a href="docs.html#adapters">React</a>
+              <a href="docs.html#adapters">Vue</a>
+              <a href="docs.html#adapters">Svelte</a>
+              <a href="docs.html#adapters">Solid</a>
+              <a href="docs.html#adapters">Vanilla JS</a>
+            </div>
+            <div class="footer-col">
+              <h4>Community</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener">X / Twitter</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://discord.gg/panther" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <a href="https://github.com/panther114/panther/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+              <a href="https://github.com/panther114/panther/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© <span data-year>2026</span> Panther — built for developers who value simplicity.</span>
+            <span>Static site · GitHub Pages</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

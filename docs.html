@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation — Panther</title>
+    <meta
+      name="description"
+      content="Panther documentation — guides, core concepts, API reference, examples, and FAQ for the reactive TypeScript state library."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("panther-theme");
+          if (t === "dark" || (t === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#footer">Skip to footer</a>
+
+    <div class="page-wrap">
+      <!-- ========== NAV ========== -->
+      <div class="site-nav" data-site-nav role="banner">
+        <div class="u-container nav-bar">
+          <a class="nav-logo" href="index.html" aria-label="Panther home">
+            <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="28" height="28">
+              <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+              <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+              <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+              <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+            </svg>
+            <span class="wordmark">Panther</span>
+          </a>
+
+          <nav class="nav-desktop" role="navigation" aria-label="Primary">
+            <ul class="nav-links">
+              <li class="nav-item">
+                <a class="nav-link" href="docs.html" aria-current="page">Docs</a>
+              </li>
+              <li class="nav-item" data-nav-dropdown>
+                <button type="button" class="nav-trigger" data-nav-trigger aria-expanded="false" aria-haspopup="true">
+                  Resources
+                  <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="nav-dropdown-panel" role="menu">
+                  <div class="nav-dropdown-label">Learn</div>
+                  <a class="nav-dropdown-link" href="index.html">Home<span class="desc">Back to landing</span></a>
+                  <a class="nav-dropdown-link" href="#examples">Examples<span class="desc">Real-world patterns</span></a>
+                  <a class="nav-dropdown-link" href="#api">API Reference<span class="desc">Every function &amp; type</span></a>
+                  <a class="nav-dropdown-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog<span class="desc">What's new</span></a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a>
+              </li>
+            </ul>
+            <div class="nav-actions">
+              <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <a class="btn btn-primary" href="#getting-started">Get Started</a>
+            </div>
+          </nav>
+
+          <div class="mobile-row">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="nav-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-mobile-panel" id="mobile-nav-panel" data-mobile-panel hidden aria-hidden="true">
+          <a class="mobile-link" href="index.html">Home <span class="chev">→</span></a>
+          <a class="mobile-link" href="#getting-started">Getting Started <span class="chev">→</span></a>
+          <a class="mobile-link" href="#core-concepts">Core Concepts <span class="chev">→</span></a>
+          <a class="mobile-link" href="#api">API Reference <span class="chev">→</span></a>
+          <a class="mobile-link" href="#examples">Examples <span class="chev">→</span></a>
+          <a class="mobile-link" href="#faq">FAQ <span class="chev">→</span></a>
+          <a class="mobile-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub <span class="chev">→</span></a>
+          <div class="mobile-actions">
+            <a class="btn btn-primary" href="#getting-started">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <main id="main">
+        <div class="u-container u-container--docs">
+          <div class="docs-layout">
+            <!-- ========== SIDEBAR ========== -->
+            <aside class="docs-sidebar" aria-label="Documentation navigation" data-docs-sidebar>
+              <div class="sidebar-search">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="sidebar-search" placeholder="Search docs…" aria-label="Search documentation" data-sidebar-search />
+                <kbd>/</kbd>
+              </div>
+
+              <nav class="sidebar-nav" data-sidebar-nav>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Getting Started</div>
+                  <a class="sidebar-link" href="#introduction">Introduction</a>
+                  <a class="sidebar-link" href="#installation">Installation</a>
+                  <a class="sidebar-link" href="#getting-started">Quick Start</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Concepts</div>
+                  <a class="sidebar-link" href="#core-concepts">Core Concepts</a>
+                  <a class="sidebar-link" href="#signals">Signals</a>
+                  <a class="sidebar-link" href="#computed">Computed</a>
+                  <a class="sidebar-link" href="#effects">Effects</a>
+                  <a class="sidebar-link" href="#batching">Batching</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Reference</div>
+                  <a class="sidebar-link" href="#api">API Reference</a>
+                  <a class="sidebar-link" href="#adapters">Adapters</a>
+                  <a class="sidebar-link" href="#examples">Examples</a>
+                  <a class="sidebar-link" href="#faq">FAQ</a>
+                </div>
+              </nav>
+            </aside>
+
+            <!-- ========== CONTENT ========== -->
+            <div class="docs-content">
+              <div class="docs-main">
+                <button type="button" class="docs-menu-toggle" data-docs-menu-toggle aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  On this page
+                </button>
+
+                <div class="docs-header" data-reveal>
+                  <span class="eyebrow">Documentation · v2.0</span>
+                  <h1>Reactive state, distilled.</h1>
+                  <p>
+                    Panther gives you fine-grained reactivity with full type safety and no
+                    boilerplate. This guide walks through everything from your first signal to
+                    advanced patterns. Most of it reads top-to-bottom in about ten minutes.
+                  </p>
+                </div>
+
+                <div class="prose" data-docs-prose>
+                  <!-- Introduction -->
+                  <h2 id="introduction">Introduction <a class="anchor" href="#introduction" aria-label="Link to Introduction">#</a></h2>
+                  <p>
+                    Panther is a <strong>reactive state library</strong> built around three
+                    primitives: <code>signal</code>, <code>computed</code>, and <code>effect</code>.
+                    Together they form a dependency graph that updates only the parts of your
+                    application that actually read changing state — no virtual DOM, no manual
+                    subscriptions, no boilerplate.
+                  </p>
+                  <p>
+                    It is designed to be <strong>small</strong> (1.8KB gzipped),
+                    <strong>framework-agnostic</strong>, and <strong>fully typed</strong>. You can
+                    adopt it incrementally: start with a single signal in a vanilla script and grow
+                    into a structured store without changing libraries.
+                  </p>
+
+                  <div class="admonition adm-note">
+                    <span class="admonition-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    </span>
+                    <div class="admonition-body">
+                      <span class="admonition-title">New to signals?</span>
+                      <p>If you've used SolidJS, Vue's <code>ref</code>, or MobX, Panther's primitives will feel familiar. If you're coming from Redux, jump to the <a href="#faq">migration FAQ</a>.</p>
+                    </div>
+                  </div>
+
+                  <!-- Installation -->
+                  <h2 id="installation">Installation <a class="anchor" href="#installation" aria-label="Link to Installation">#</a></h2>
+                  <p>Panther ships as a single ES module with no dependencies. Install it with your preferred package manager:</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">bash</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="install-doc" aria-label="Copy install command">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-bash" id="install-doc">npm install @panther/core
+# or: pnpm add @panther/core
+# or: yarn add @panther/core</code></pre>
+                  </div>
+                  <p>You can also load it directly from a CDN in plain HTML — no bundler required:</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">html</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="cdn-doc" aria-label="Copy CDN snippet">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-markup" id="cdn-doc">&lt;script type="module"&gt;
+  import { signal } from 'https://esm.sh/@panther/core'
+  const count = signal(0)
+&lt;/script&gt;</code></pre>
+                  </div>
+
+                  <!-- Quick Start -->
+                  <h2 id="getting-started">Quick Start <a class="anchor" href="#getting-started" aria-label="Link to Quick Start">#</a></h2>
+                  <p>A complete reactive counter in six lines. Read a signal by calling it; write it with <code>.set()</code> or <code>.update()</code>.</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">counter.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="qs-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="qs-doc">import { signal, computed, effect } from '@panther/core'
+
+const count = signal(0)
+const doubled = computed(() =&gt; count() * 2)
+
+effect(() =&gt; console.log(`doubled is ${doubled()}`))
+
+count.set(5)        // logs: doubled is 10
+count.update(n =&gt; n + 1) // logs: doubled is 12</code></pre>
+                  </div>
+                  <p>That's the whole mental model. Everything else — stores, async, framework bindings — composes from these same primitives.</p>
+
+                  <!-- Core Concepts -->
+                  <h2 id="core-concepts">Core Concepts <a class="anchor" href="#core-concepts" aria-label="Link to Core Concepts">#</a></h2>
+                  <p>Panther's reactivity is built on three primitives. Understanding how they track and propagate changes is the key to using the library well.</p>
+
+                  <h3 id="signals">Signals <a class="anchor" href="#signals" aria-label="Link to Signals">#</a></h3>
+                  <p>
+                    A <strong>signal</strong> is a reactive cell that holds a value. Calling the
+                    signal reads its current value and records the read in any active tracking
+                    context (a computed or effect). Writing to the signal schedules updates for
+                    everything that depends on it.
+                  </p>
+                  <div class="api-sig">
+                    <span class="name">signal</span><span class="punct">&lt;</span><span class="param">T</span><span class="punct">&gt;(</span><span class="param">initial</span><span class="punct">:</span> <span class="type">T</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">Signal&lt;T&gt;</span>
+                  </div>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">signal.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="signal-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="signal-doc">const name = signal('Ada')
+const score = signal(42)
+
+name()          // 'Ada'  — read
+name.set('Grace') // write
+score.update(n =&gt; n + 8) // functional update → 50</code></pre>
+                  </div>
+                  <ul>
+                    <li><strong>Reads are tracked</strong> only inside a computed or effect. Reading outside a tracking context is free.</li>
+                    <li><strong>Writes are batched</strong> — multiple <code>.set()</code> calls in the same tick trigger a single update.</li>
+                    <li><strong>Equality is checked</strong> by default; setting the same value skips downstream updates. Pass a custom <code>equals</code> function to override this.</li>
+                  </ul>
+
+                  <h3 id="computed">Computed <a class="anchor" href="#computed" aria-label="Link to Computed">#</a></h3>
+                  <p>
+                    A <strong>computed</strong> derives a value from other signals. It is lazy and
+                    memoized: the derivation only re-runs when a dependency changes, and only
+                    recomputes when someone reads it.
+                  </p>
+                  <div class="api-sig">
+                    <span class="name">computed</span><span class="punct">&lt;</span><span class="param">T</span><span class="punct">&gt;(</span><span class="param">fn</span><span class="punct">: () =&gt;</span> <span class="type">T</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">ReadonlySignal&lt;T&gt;</span>
+                  </div>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">computed.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="computed-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="computed-doc">const first = signal('Grace')
+const last = signal('Hopper')
+
+const full = computed(() =&gt; `${first()} ${last()}`)
+
+full() // 'Grace Hopper'
+last.set('Brewster')
+full() // 'Grace Brewster'  — recomputed once</code></pre>
+                  </div>
+
+                  <div class="admonition adm-tip">
+                    <span class="admonition-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8M5.45 5.45a9 9 0 1 0 13.1 0"/></svg>
+                    </span>
+                    <div class="admonition-body">
+                      <span class="admonition-title">Tip</span>
+                      <p>Computed values are read-only. To build a writable derived state, pair a signal with a computed and expose setter functions — see <a href="#examples">the store example</a>.</p>
+                    </div>
+                  </div>
+
+                  <h3 id="effects">Effects <a class="anchor" href="#effects" aria-label="Link to Effects">#</a></h3>
+                  <p>
+                    An <strong>effect</strong> runs a side effect whenever the signals it reads
+                    change. Use it for logging, network requests, DOM updates, and persistence.
+                    It returns a disposer function you call to stop tracking.
+                  </p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">effect.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="effect-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="effect-doc">const theme = signal('light')
+
+const stop = effect(() =&gt; {
+  document.body.dataset.theme = theme()
+})
+
+theme.set('dark') // side effect runs
+
+stop() // dispose: no more updates</code></pre>
+                  </div>
+
+                  <div class="admonition adm-warn">
+                    <span class="admonition-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                    </span>
+                    <div class="admonition-body">
+                      <span class="admonition-title">Avoid infinite loops</span>
+                      <p>Never write to a signal from inside an effect that reads the same signal. Panther detects synchronous cycles and throws; restructure with a computed instead.</p>
+                    </div>
+                  </div>
+
+                  <h3 id="batching">Batching <a class="anchor" href="#batching" aria-label="Link to Batching">#</a></h3>
+                  <p>
+                    Multiple writes inside a <code>batch</code> callback apply as a single update.
+                    Effects and computeds re-run <em>once</em> after the batch completes, keeping
+                    your UI in a consistent state.
+                  </p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">batch.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="batch-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="batch-doc">import { batch, signal, effect } from '@panther/core'
+
+const x = signal(0)
+const y = signal(0)
+effect(() =&gt; console.log(`x=${x()}, y=${y()}`))
+
+batch(() =&gt; {
+  x.set(1)
+  y.set(2)
+  // log runs only once after the batch: x=1, y=2
+})</code></pre>
+                  </div>
+
+                  <!-- API Reference -->
+                  <h2 id="api">API Reference <a class="anchor" href="#api" aria-label="Link to API Reference">#</a></h2>
+                  <p>The full surface area of <code>@panther/core</code>. Every export, its signature, and a one-line description.</p>
+
+                  <h3 id="api-signal">signal()</h3>
+                  <div class="api-sig">
+                    <span class="name">signal</span><span class="punct">&lt;</span><span class="param">T</span><span class="punct">&gt;(</span><span class="param">initial</span><span class="punct">:</span> <span class="type">T</span><span class="punct">,</span> <span class="param">opts?</span><span class="punct">:</span> <span class="type">{ equals?: (a, b) =&gt; boolean }</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">Signal&lt;T&gt;</span>
+                  </div>
+                  <p>Creates a writable signal. The returned function is callable to read; it also exposes <code>.set()</code> and <code>.update()</code>.</p>
+                  <table>
+                    <thead><tr><th>Member</th><th>Type</th><th>Description</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>()</code></td><td><code>() =&gt; T</code></td><td>Read the current value.</td></tr>
+                      <tr><td><code>.set(v)</code></td><td><code>(v: T) =&gt; void</code></td><td>Replace the value.</td></tr>
+                      <tr><td><code>.update(fn)</code></td><td><code>(fn: (prev: T) =&gt; T) =&gt; void</code></td><td>Compute the next value from the previous.</td></tr>
+                      <tr><td><code>.peek()</code></td><td><code>() =&gt; T</code></td><td>Read without tracking a dependency.</td></tr>
+                    </tbody>
+                  </table>
+
+                  <h3 id="api-computed">computed()</h3>
+                  <div class="api-sig">
+                    <span class="name">computed</span><span class="punct">&lt;</span><span class="param">T</span><span class="punct">&gt;(</span><span class="param">fn</span><span class="punct">: () =&gt;</span> <span class="type">T</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">ReadonlySignal&lt;T&gt;</span>
+                  </div>
+                  <p>Creates a memoized, read-only derived signal. Recomputes only when dependencies change <em>and</em> the result is read.</p>
+
+                  <h3 id="api-effect">effect()</h3>
+                  <div class="api-sig">
+                    <span class="name">effect</span><span class="punct">(</span><span class="param">fn</span><span class="punct">: () =&gt;</span> <span class="type">void | (() =&gt; void)</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">() =&gt; void</span>
+                  </div>
+                  <p>Runs <code>fn</code> immediately and re-runs it whenever a read signal changes. Returning a cleanup function is called before each re-run and on dispose.</p>
+
+                  <h3 id="api-batch">batch() / untrack()</h3>
+                  <div class="api-sig">
+                    <span class="name">batch</span><span class="punct">(</span><span class="param">fn</span><span class="punct">: () =&gt;</span> <span class="type">T</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">T</span>
+                    <span style="margin: 0 .5rem; color: var(--text-faded)">·</span>
+                    <span class="name">untrack</span><span class="punct">(</span><span class="param">fn</span><span class="punct">: () =&gt;</span> <span class="type">T</span><span class="punct">)</span> <span class="ret">→</span> <span class="type">T</span>
+                  </div>
+                  <p><code>batch</code> defers updates until the callback returns. <code>untrack</code> reads signals inside <code>fn</code> without recording dependencies.</p>
+
+                  <!-- Adapters -->
+                  <h2 id="adapters">Adapters <a class="anchor" href="#adapters" aria-label="Link to Adapters">#</a></h2>
+                  <p>Panther is framework-agnostic by default. Official adapters connect signals to your view layer with a single hook or composable.</p>
+                  <table>
+                    <thead><tr><th>Package</th><th>Binding</th><th>Install</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>@panther/react</code></td><td><code>useSignal</code>, <code>useComputed</code></td><td><code>npm i @panther/react</code></td></tr>
+                      <tr><td><code>@panther/vue</code></td><td><code>useSignal</code></td><td><code>npm i @panther/vue</code></td></tr>
+                      <tr><td><code>@panther/svelte</code></td><td><code>.svelte</code> stores</td><td><code>npm i @panther/svelte</code></td></tr>
+                      <tr><td><code>@panther/solid</code></td><td>native interop</td><td><code>npm i @panther/solid</code></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">react.tsx</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="react-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="react-doc">import { useSignal, useComputed } from '@panther/react'
+
+function Counter() {
+  const count = useSignal(0)
+  const doubled = useComputed(() =&gt; count() * 2)
+  return (
+    &lt;button onClick={() =&gt; count.update(n =&gt; n + 1)}&gt;
+      {count()} · doubled: {doubled()}
+    &lt;/button&gt;
+  )
+}</code></pre>
+                  </div>
+
+                  <!-- Examples -->
+                  <h2 id="examples">Examples <a class="anchor" href="#examples" aria-label="Link to Examples">#</a></h2>
+                  <p>A small, reusable store pattern. Group related signals, expose typed actions, and keep writes centralized.</p>
+                  <div class="code">
+                    <div class="code-header">
+                      <div class="code-tabs"><span class="code-tab is-active">store.ts</span></div>
+                      <button type="button" class="copy-btn" data-copy data-copy-target="store-doc" aria-label="Copy code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                    <pre><code class="language-typescript" id="store-doc">import { signal, computed, batch } from '@panther/core'
+
+export interface Todo { id: number; text: string; done: boolean }
+
+const todos = signal&lt;Todo[]&gt;([])
+const filter = signal&lt;'all' | 'active' | 'done'&gt;('all')
+
+export const store = {
+  todos,
+  filter,
+  visible: computed(() =&gt; {
+    const f = filter()
+    return todos().filter(t =&gt;
+      f === 'all' ? true : f === 'active' ? !t.done : t.done
+    )
+  }),
+  remaining: computed(() =&gt; todos().filter(t =&gt; !t.done).length),
+  add(text: string) {
+    batch(() =&gt; todos.update(list =&gt; [...list, { id: Date.now(), text, done: false }]))
+  },
+  toggle(id: number) {
+    todos.update(list =&gt; list.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t))
+  },
+}</code></pre>
+                  </div>
+
+                  <!-- FAQ -->
+                  <h2 id="faq">FAQ <a class="anchor" href="#faq" aria-label="Link to FAQ">#</a></h2>
+
+                  <h3>How is this different from Redux?</h3>
+                  <p>Redux uses a single immutable store and explicit reducers. Panther uses many small, mutable, reactive cells. You get the same predictability with far less ceremony, and updates are fine-grained — only the components that read changed state re-run.</p>
+
+                  <h3>Is it safe for SSR?</h3>
+                  <p>Yes. Signals are plain values; effects don't run on the server unless you call them. Most adapters provide a <code>renderToString</code>-safe entry that no-ops effects during hydration.</p>
+
+                  <h3>What about async data?</h3>
+                  <p>v2.0 introduces <code>asyncSignal</code> for promises — it tracks pending state and errors as signals. For simpler cases, write to a signal inside an async function and wrap multi-step updates in <code>batch</code>.</p>
+
+                  <h3>Can I use it without TypeScript?</h3>
+                  <p>Absolutely. Panther is written in TypeScript but the runtime is plain JavaScript. Types are strictly opt-in.</p>
+
+                  <!-- Pager -->
+                  <nav class="docs-pager" aria-label="Pagination">
+                    <a class="pager-link prev" href="index.html">
+                      <span class="label">← Previous</span>
+                      <span class="title">Home</span>
+                    </a>
+                    <a class="pager-link next" href="https://github.com/panther114/panther" target="_blank" rel="noopener">
+                      <span class="label">Next →</span>
+                      <span class="title">View on GitHub</span>
+                    </a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer" class="site-footer">
+        <div class="u-container">
+          <div class="footer-brand">
+            <div>
+              <a class="nav-logo" href="index.html" aria-label="Panther home">
+                <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="32" height="32">
+                  <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+                  <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+                  <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+                  <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+                </svg>
+                <span class="wordmark">Panther</span>
+              </a>
+              <p class="footer-copy">© <span data-year>2026</span> Panther. MIT Licensed.</p>
+            </div>
+            <div class="footer-social">
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12 11.5 11.5 0 0 0 8.3 23c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+              </a>
+              <a href="https://www.npmjs.com/package/@panther/core" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h20v8H2zM12 9.5v5.2l-1.6.4V11L7 11.6v3.1l-5 .7V9.5h10zm10 0v5.9l-4.6.7V11l-3.4.5v4.7l-1.6.2V9.5H22z"/></svg>
+              </a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h4>Documentation</h4>
+              <a href="#introduction">Introduction</a>
+              <a href="#getting-started">Getting Started</a>
+              <a href="#core-concepts">Core Concepts</a>
+              <a href="#api">API Reference</a>
+              <a href="#examples">Examples</a>
+              <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+              <h4>Resources</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog</a>
+              <a href="https://github.com/panther114/panther/issues" target="_blank" rel="noopener">Issue Tracker</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+            <div class="footer-col">
+              <h4>Adapters</h4>
+              <a href="#adapters">React</a>
+              <a href="#adapters">Vue</a>
+              <a href="#adapters">Svelte</a>
+              <a href="#adapters">Solid</a>
+              <a href="#adapters">Vanilla JS</a>
+            </div>
+            <div class="footer-col">
+              <h4>Community</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener">X / Twitter</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://discord.gg/panther" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <a href="https://github.com/panther114/panther/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+              <a href="https://github.com/panther114/panther/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© <span data-year>2026</span> Panther — built for developers who value simplicity.</span>
+            <span>Static site · GitHub Pages</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
