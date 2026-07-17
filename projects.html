@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects — Panther</title>
+    <meta
+      name="description"
+      content="A structured catalog of every project under D:\Devs — games, web apps, tools, maps, video, and archives, with stack, status, and entry points."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("panther-theme");
+          if (t === "dark" || (t === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#footer">Skip to footer</a>
+
+    <div class="page-wrap">
+      <!-- ========== NAV ========== -->
+      <div class="site-nav" data-site-nav role="banner">
+        <div class="u-container nav-bar">
+          <a class="nav-logo" href="index.html" aria-label="Panther home">
+            <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="28" height="28">
+              <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+              <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+              <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+              <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+            </svg>
+            <span class="wordmark">Panther</span>
+          </a>
+
+          <nav class="nav-desktop" role="navigation" aria-label="Primary">
+            <ul class="nav-links">
+              <li class="nav-item"><a class="nav-link" href="docs.html">Docs</a></li>
+              <li class="nav-item"><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+              <li class="nav-item" data-nav-dropdown>
+                <button type="button" class="nav-trigger" data-nav-trigger aria-expanded="false" aria-haspopup="true">
+                  Resources
+                  <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="nav-dropdown-panel" role="menu">
+                  <div class="nav-dropdown-label">Learn</div>
+                  <a class="nav-dropdown-link" href="docs.html">Documentation<span class="desc">Guides, concepts &amp; API</span></a>
+                  <a class="nav-dropdown-link" href="projects.html">Projects catalog<span class="desc">Everything in the workspace</span></a>
+                  <a class="nav-dropdown-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub<span class="desc">Source &amp; changelog</span></a>
+                </div>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+            <div class="nav-actions">
+              <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <a class="btn btn-primary" href="docs.html#getting-started">Get Started</a>
+            </div>
+          </nav>
+
+          <div class="mobile-row">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="nav-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-mobile-panel" id="mobile-nav-panel" data-mobile-panel hidden aria-hidden="true">
+          <a class="mobile-link" href="docs.html">Docs <span class="chev">→</span></a>
+          <a class="mobile-link" href="projects.html">Projects <span class="chev">→</span></a>
+          <a class="mobile-link" href="projects.html#games">Games <span class="chev">→</span></a>
+          <a class="mobile-link" href="projects.html#web-apps">Web Apps <span class="chev">→</span></a>
+          <a class="mobile-link" href="projects.html#tools">Tools <span class="chev">→</span></a>
+          <a class="mobile-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub <span class="chev">→</span></a>
+          <div class="mobile-actions"><a class="btn btn-primary" href="docs.html#getting-started">Get Started</a></div>
+        </div>
+      </div>
+
+      <main id="main">
+        <!-- ========== CATALOG HERO ========== -->
+        <header class="catalog-hero">
+          <div class="u-container u-container--docs">
+            <span class="eyebrow" data-reveal>Workspace inventory · D:\Devs</span>
+            <h1 data-reveal data-reveal-delay="1">Everything in the workshop.</h1>
+            <p data-reveal data-reveal-delay="2">
+              A structured catalog of every project under <code>D:\Devs</code> — 30 entries across
+              games, web apps, tools, maps, video work, and archives. Each card lists the stack,
+              status, and entry point so you can find what you need at a glance.
+            </p>
+            <div class="catalog-stats" data-reveal data-reveal-delay="3">
+              <div class="catalog-stat"><span class="n">30</span><span class="l">Entries</span></div>
+              <div class="catalog-stat"><span class="n">7</span><span class="l">Categories</span></div>
+              <div class="catalog-stat"><span class="n">12</span><span class="l">Active</span></div>
+              <div class="catalog-stat"><span class="n">8</span><span class="l">In progress</span></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="u-container u-container--docs">
+          <div class="docs-layout">
+            <!-- ========== SIDEBAR ========== -->
+            <aside class="docs-sidebar" aria-label="Projects navigation" data-docs-sidebar>
+              <div class="sidebar-search">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="sidebar-search" placeholder="Filter projects…" aria-label="Filter projects" data-sidebar-search />
+                <kbd>/</kbd>
+              </div>
+
+              <nav class="sidebar-nav" data-sidebar-nav>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Games &amp; Sims</div>
+                  <a class="sidebar-link" href="#godot-minorkraft">Godot_MinorKraft</a>
+                  <a class="sidebar-link" href="#minorkraft">MinorKraft</a>
+                  <a class="sidebar-link" href="#tomahawk">TomaHawk</a>
+                  <a class="sidebar-link" href="#tomahawk-demo-video">Tomahawk demo assets</a>
+                  <a class="sidebar-link" href="#mc">MC</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Web Apps</div>
+                  <a class="sidebar-link" href="#project-viper">Project Viper</a>
+                  <a class="sidebar-link" href="#project-pursuit">Project Pursuit</a>
+                  <a class="sidebar-link" href="#fixmylife">FixMyLife</a>
+                  <a class="sidebar-link" href="#freetinent">Freetinent</a>
+                  <a class="sidebar-link" href="#gchat">GChat</a>
+                  <a class="sidebar-link" href="#prismatic">Prismatic</a>
+                  <a class="sidebar-link" href="#anthropic-replica">Anthropic replica</a>
+                  <a class="sidebar-link" href="#impeccable">impeccable</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Maps &amp; Knowledge</div>
+                  <a class="sidebar-link" href="#shsid-map">SHSID_map</a>
+                  <a class="sidebar-link" href="#tree">Tree</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Tools &amp; Libraries</div>
+                  <a class="sidebar-link" href="#cli-anything">CLI-Anything</a>
+                  <a class="sidebar-link" href="#kdenlive">Kdenlive</a>
+                  <a class="sidebar-link" href="#weflow">WeFlow</a>
+                  <a class="sidebar-link" href="#gunmu">Gunmu</a>
+                  <a class="sidebar-link" href="#ds-free-api">ds-free-api</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Video &amp; Media</div>
+                  <a class="sidebar-link" href="#ai-video-template">AI benchmark template</a>
+                  <a class="sidebar-link" href="#design">design (Grok trailer)</a>
+                  <a class="sidebar-link" href="#grok-video">Grok video assets</a>
+                  <a class="sidebar-link" href="#usa-250">USA 250</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">Scripts &amp; Archives</div>
+                  <a class="sidebar-link" href="#chat-history">Chat History</a>
+                  <a class="sidebar-link" href="#mac-html-bypass">mac_html_bypass</a>
+                  <a class="sidebar-link" href="#jjs">jjs</a>
+                  <a class="sidebar-link" href="#tides-zip">TIDES.zip</a>
+                  <a class="sidebar-link" href="#frontend-empty">frontend</a>
+                </div>
+                <div class="sidebar-group" data-sidebar-group>
+                  <div class="sidebar-group-label">This Site</div>
+                  <a class="sidebar-link" href="#this-site">panther114.github.io</a>
+                </div>
+              </nav>
+            </aside>
+
+            <!-- ========== CONTENT ========== -->
+            <div class="docs-content">
+              <div class="docs-main" style="max-width: none">
+                <button type="button" class="docs-menu-toggle" data-docs-menu-toggle aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  Browse categories
+                </button>
+
+                <!-- ===== GAMES & SIMS ===== -->
+                <section class="category" id="games" data-reveal>
+                  <div class="category-head">
+                    <h2>Games &amp; Simulators</h2>
+                    <span class="count">5 projects</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="godot-minorkraft">
+                      <div class="project-head">
+                        <h3><a href="#godot-minorkraft">Godot_MinorKraft</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">game</p>
+                      <p class="project-purpose">Godot 4.7 port of the MinorKraft voxel sandbox — a first-person survival game with procedural terrain, crafting, smelting, chests, farming, and persistence.</p>
+                      <div class="project-stack"><span>Godot 4.7</span><span>GDScript</span><span>Jolt Physics</span><span>GL compat renderer</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> scenes/main.tscn → scenes/main.gd</p>
+                      <p class="project-note">Chunked MeshInstance3D + greedy meshing; data re-exported from the TS project via tools/export-godot-data.mjs.</p>
+                    </article>
+
+                    <article class="project-card" id="minorkraft">
+                      <div class="project-head">
+                        <h3><a href="#minorkraft">MinorKraft</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">game · web</p>
+                      <p class="project-purpose">Browser-based voxel survival sandbox with procedural overworld, caves, shaped-grid crafting, furnace smelting, chest storage, beds, farming, and localStorage block-delta persistence.</p>
+                      <div class="project-stack"><span>React 19</span><span>Vite</span><span>TypeScript</span><span>Three.js</span><span>Playwright</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx → src/App.tsx</p>
+                      <p class="project-note">Direct-WebGL render path with opt-in post/shadows; vanilla Minecraft resource-pack textures with procedural fallback.</p>
+                    </article>
+
+                    <article class="project-card" id="tomahawk">
+                      <div class="project-head">
+                        <h3><a href="#tomahawk">TomaHawk</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">game · simulator</p>
+                      <p class="project-purpose">Deterministic 2D modern naval/air battle simulator — place Blue/Red fleets and watch fully autonomous AI fight; the same seed yields an identical battle.</p>
+                      <div class="project-stack"><span>Node ≥20</span><span>vanilla JS (ESM)</span><span>zero deps</span><span>node --test</span><span>Railway</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> server.mjs · src/app.js · src/sim.js</p>
+                      <p class="project-note">Single seeded PRNG on the hot path; tracks-not-truth radar model, CEC, layered SAM/CIWS, Unit Workshop modding via JSON/IndexedDB.</p>
+                    </article>
+
+                    <article class="project-card" id="tomahawk-demo-video">
+                      <div class="project-head">
+                        <h3><a href="#tomahawk-demo-video">0622_tomahawk_demo_video</a></h3>
+                        <span class="project-status status-legacy">legacy</span>
+                      </div>
+                      <p class="project-type">video · assets</p>
+                      <p class="project-purpose">Raw demo video/audio assets for TomaHawk — battle footage (1v3, nvn), a screenshot, and background audio tracks.</p>
+                      <div class="project-stack"><span>MP4</span><span>M4A</span><span>MP3</span><span>PNG</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">Folder name encodes a date (06/22); includes a Hearts of Iron IV soundtrack cut, suggesting footage was cut to music.</p>
+                    </article>
+
+                    <article class="project-card" id="mc">
+                      <div class="project-head">
+                        <h3><a href="#mc">MC</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">game · workspace</p>
+                      <p class="project-purpose">Local workspace for the zardoy/minecraft-web-client browser-first Minecraft client, with a custom menu background and minimap performance tweaks.</p>
+                      <div class="project-stack"><span>TypeScript</span><span>rsbuild</span><span>Vitest</span><span>Cypress</span><span>Docker</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> minecraft-web-client/server.js</p>
+                      <p class="project-note">Full 47-entry upstream repo (Storybook, Cypress, .mcp.json, patches/); top-level README documents intentional surface cleanup.</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== WEB APPS ===== -->
+                <section class="category" id="web-apps" data-reveal>
+                  <div class="category-head">
+                    <h2>Web Applications</h2>
+                    <span class="count">8 projects</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="project-viper">
+                      <div class="project-head">
+                        <h3><a href="#project-viper">Project Viper</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app</p>
+                      <p class="project-purpose">Interactive multi-sheet fighter lineage tech-tree — explores airframe relationships, specs, and operators across USAF, Soviet-Russian, PLAAF, RAF, French AF, and Indian AF.</p>
+                      <div class="project-stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>lucide-react</span><span>Python + opencv + rembg</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx · scripts/start.mjs</p>
+                      <p class="project-note">Field-level provenance with built/first-flight precision; hybrid rembg background removal for aircraft imagery; OKLCH dual-theme tokens.</p>
+                    </article>
+
+                    <article class="project-card" id="project-pursuit">
+                      <div class="project-head">
+                        <h3><a href="#project-pursuit">Project Pursuit</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">web app</p>
+                      <p class="project-purpose">Offline-first competition and program discovery product for SHSID and Chinese international-school students — a factual catalog combining school files, official snapshots, and bounded online discovery.</p>
+                      <div class="project-stack"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>vitest</span><span>Playwright</span><span>Python</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx · server.mjs</p>
+                      <p class="project-note">Two-independent-reputable-sources rule for non-official facts; reproducible Python import + Playwright snapshot pipeline.</p>
+                    </article>
+
+                    <article class="project-card" id="fixmylife">
+                      <div class="project-head">
+                        <h3><a href="#fixmylife">FixMyLife</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app</p>
+                      <p class="project-purpose">Timeline-first local-only planning app — place events and workflows on a zoomable horizontal axis across category timelines, with a compact task-list view.</p>
+                      <div class="project-stack"><span>React 18</span><span>TypeScript</span><span>Vite 6</span><span>Tailwind v4</span><span>Zustand</span><span>Express</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/ · server.js</p>
+                      <p class="project-note">Fully client-side storage (no accounts); command palette (Ctrl+K); Windows quickrun.bat.</p>
+                    </article>
+
+                    <article class="project-card" id="freetinent">
+                      <div class="project-head">
+                        <h3><a href="#freetinent">Freetinent</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">web app</p>
+                      <p class="project-purpose">Interactive platform that regroups countries/territories into deterministic "functional continents" via balanced k-means clustering on national indicators plus geographic-centroid proximity.</p>
+                      <div class="project-stack"><span>React 19</span><span>TypeScript</span><span>Vite 8</span><span>d3-geo</span><span>topojson</span><span>xlsx</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> index.html · scripts/generate-data.mjs</p>
+                      <p class="project-note">Purely mathematical clustering (58% national-character / 42% geographic); seven fixed clusters, no manual region membership.</p>
+                    </article>
+
+                    <article class="project-card" id="gchat">
+                      <div class="project-head">
+                        <h3><a href="#gchat">GChat</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app · desktop</p>
+                      <p class="project-purpose">Client-side encrypted group chat with real-time messaging, media/file transfer, group admin controls, and an optional Electron desktop wrapper that loads the hosted deployment.</p>
+                      <div class="project-stack"><span>Node</span><span>Express</span><span>Socket.IO</span><span>better-sqlite3</span><span>bcrypt</span><span>Electron 41</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> server.js · electron/main.js</p>
+                      <p class="project-note">Fragment-only secure invite links; installable PWA; NSIS Windows installer; hosted at gchat.up.railway.app.</p>
+                    </article>
+
+                    <article class="project-card" id="prismatic">
+                      <div class="project-head">
+                        <h3><a href="#prismatic">Prismatic</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app · desktop</p>
+                      <p class="project-purpose">Cinematic music visualizer (vinyl player + spectral stage) with live FFT preview and offline browser-side video export, keeping the host lightweight.</p>
+                      <div class="project-stack"><span>React 19</span><span>Vite 7</span><span>TypeScript</span><span>Electron 37</span><span>Express 5</span><span>fft.js</span><span>WebCodecs</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx · electron/main.cjs · server/index.ts</p>
+                      <p class="project-note">Heavy work (FFT, canvas, WebCodecs encode) runs client-side; MediaRecorder is only a fallback; DESIGN.md forbids rainbow cycling / glassmorphism.</p>
+                    </article>
+
+                    <article class="project-card" id="anthropic-replica">
+                      <div class="project-head">
+                        <h3><a href="#anthropic-replica">Anthropic (replica)</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app · reference</p>
+                      <p class="project-purpose">Educational 1:1 structural and visual replica of the anthropic.com home page for debugging and learning, served locally on port 4500.</p>
+                      <div class="project-stack"><span>HTML</span><span>CSS</span><span>vanilla JS</span><span>Node static server</span><span>Playwright</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> index.html · server.js</p>
+                      <p class="project-note">Path-traversal-safe static server; the visual reference this very docs site was styled after.</p>
+                    </article>
+
+                    <article class="project-card" id="impeccable">
+                      <div class="project-head">
+                        <h3><a href="#impeccable">impeccable</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">web app · concept</p>
+                      <p class="project-purpose">A cold, restrained public-facing landing page concept for the F-35 Lightning II aimed at defense-acquisition audiences, with desktop + mobile screenshot captures.</p>
+                      <div class="project-stack"><span>HTML</span><span>CSS (single-file, no framework)</span><span>Playwright</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> page1.html</p>
+                      <p class="project-note">PRODUCT.md specifies brand voice as "Cold, exact, uncommon"; targets WCAG AA / reduced-motion accessibility.</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== MAPS & KNOWLEDGE ===== -->
+                <section class="category" id="maps" data-reveal>
+                  <div class="category-head">
+                    <h2>Maps &amp; Knowledge</h2>
+                    <span class="count">2 projects</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="shsid-map">
+                      <div class="project-head">
+                        <h3><a href="#shsid-map">SHSID_map</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">map</p>
+                      <p class="project-purpose">Interactive 2D campus map of Shanghai High School International Division (Xuhui) with bilingual named places, category filters, search, a detail panel, and walk-route pathfinding.</p>
+                      <div class="project-stack"><span>Vite</span><span>React 19</span><span>TypeScript</span><span>Canvas 2D</span><span>lucide-react</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx → src/App.tsx</p>
+                      <p class="project-note">Campus outline derived from OpenStreetMap way 297060234; internal footprints are a cartographic synthesis, not surveyed CAD.</p>
+                    </article>
+
+                    <article class="project-card" id="tree">
+                      <div class="project-head">
+                        <h3><a href="#tree">Tree</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app · knowledge</p>
+                      <p class="project-purpose">OmniTree — a zoomable radial map of human knowledge expanding outward from "Existence" into ~600,000 curated + procedurally generated concepts.</p>
+                      <div class="project-stack"><span>Vite</span><span>React 19</span><span>TypeScript</span><span>Canvas 2D</span><span>Phosphor Icons</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/main.tsx → src/App.tsx</p>
+                      <p class="project-note">Layered engine — coreTaxonomy + expanders + namedEntities + lexicons feeding a treeStore/layout/renderer with view-culling.</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== TOOLS & LIBRARIES ===== -->
+                <section class="category" id="tools" data-reveal>
+                  <div class="category-head">
+                    <h2>Tools &amp; Libraries</h2>
+                    <span class="count">5 projects</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="cli-anything">
+                      <div class="project-head">
+                        <h3><a href="#cli-anything">CLI-Anything</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">tool · registry</p>
+                      <p class="project-purpose">A registry and hub of community-built CLI harnesses that make existing software (Blender, Godot, FreeCAD, GIMP, Obsidian, QGIS, etc.) agent-native for AI agents like Claude Code, Cursor, and Pi.</p>
+                      <div class="project-stack"><span>Python ≥3.10</span><span>click</span><span>pytest</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> cli-hub/setup.py</p>
+                      <p class="project-note">HKUDS research project (arXiv:2606.03854), Apache 2.0; ~90+ software tool harness subfolders.</p>
+                    </article>
+
+                    <article class="project-card" id="kdenlive">
+                      <div class="project-head">
+                        <h3><a href="#kdenlive">Kdenlive</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">tool · workspace</p>
+                      <p class="project-purpose">An agent-native video-editing workspace built around Kdenlive/MLT — timelines are generated via the CLI-Anything Kdenlive harness and structured JSON, not GUI automation.</p>
+                      <div class="project-stack"><span>Python (Click)</span><span>MLT XML</span><span>PowerShell</span><span>vendored CLI-Anything monorepo</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> AI-Video-Workspace-Template/scripts/create_project.py</p>
+                      <p class="project-note">Bundled CLI-Anything is a large open-source monorepo (HKUDS, Apache-2.0); the Template is meant to be copied per-project, never edited in place.</p>
+                    </article>
+
+                    <article class="project-card" id="weflow">
+                      <div class="project-head">
+                        <h3><a href="#weflow">WeFlow</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">tool · library + CLI</p>
+                      <p class="project-purpose">WeFlow Extractor v5.0.0 — a headless WeChat 4.0+ chat-history extraction toolkit that locates the WeChat data dir, extracts DB/keys, lists sessions, and exports history to JSON/HTML/Markdown/TXT/Excel/SQL. All processing is local.</p>
+                      <div class="project-stack"><span>Electron 43</span><span>Vite 8</span><span>TypeScript 6</span><span>Koffi (FFI)</span><span>ffmpeg-static</span><span>sherpa-onnx-node (STT)</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> electron/main.ts · electron/cli.ts</p>
+                      <p class="project-note">Ships native helpers (wcdb, wedecrypt, welive, key) per-arch on macOS/Windows/Linux; workers for export, image-decrypt, transcription, and wcdb access.</p>
+                    </article>
+
+                    <article class="project-card" id="gunmu">
+                      <div class="project-head">
+                        <h3><a href="#gunmu">Gunmu</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">tool · agent</p>
+                      <p class="project-purpose">Laptop-first Chinese internet meme intelligence system — an autonomous Bilibili agent discovers/extracts memes and a comprehension pipeline resolves unknown terms via Baidu AI Search, routed through human review.</p>
+                      <div class="project-stack"><span>Python ≥3.10</span><span>FastAPI</span><span>SQLAlchemy 2.0</span><span>Typer</span><span>Uvicorn</span><span>Alembic</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> src/gunmu/cli.py</p>
+                      <p class="project-note">Three-part pipeline (reviewed KB + discovery agent loop + comprehension pipeline); deterministic search/scoring before LLM calls to keep cost low.</p>
+                    </article>
+
+                    <article class="project-card" id="ds-free-api">
+                      <div class="project-head">
+                        <h3><a href="#ds-free-api">ds-free-api</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">tool · proxy</p>
+                      <p class="project-purpose">Local proxy that translates DeepSeek's free web chat into OpenAI Chat Completions and Anthropic Messages-compatible API endpoints, with streaming, tool calling, and file upload.</p>
+                      <div class="project-stack"><span>Rust 1.95+ binary</span><span>TOML config</span><span>embedded web admin</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> ds-free-api.exe (with config.toml)</p>
+                      <p class="project-note">Admin panel at :22217/admin; GPL-3.0. Treat config.toml as sensitive — it ships with credentials, do not commit or share it.</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== VIDEO & MEDIA ===== -->
+                <section class="category" id="video" data-reveal>
+                  <div class="category-head">
+                    <h2>Video &amp; Media</h2>
+                    <span class="count">4 projects</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="ai-video-template">
+                      <div class="project-head">
+                        <h3><a href="#ai-video-template">0714_ai_video [Template]</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">template · video</p>
+                      <p class="project-purpose">A Remotion composition that renders a "Frontier AI Model Benchmark" comparison video (1920×1080, 30fps) driven by an Excel workbook as the source of truth.</p>
+                      <div class="project-stack"><span>Remotion</span><span>React 19</span><span>TypeScript</span><span>ExcelJS</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> video/src/Root.tsx</p>
+                      <p class="project-note">prepare-assets script parses the xlsx into src/generated/models.json; rendered MP4 present at the top level.</p>
+                    </article>
+
+                    <article class="project-card" id="design">
+                      <div class="project-head">
+                        <h3><a href="#design">design (Grok 4.5 trailer)</a></h3>
+                        <span class="project-status status-wip">wip</span>
+                      </div>
+                      <p class="project-type">video · 3D</p>
+                      <p class="project-purpose">A Remotion project producing a 45-second cinematic 3D product trailer for Grok 4.5 — dark/sleek Apple-Marvel intro energy with a neural-field orbit, bass-drop transitions, and a logo-slam finale.</p>
+                      <div class="project-stack"><span>Remotion 4</span><span>React 19</span><span>@react-three/fiber</span><span>three.js</span><span>@remotion/three</span><span>zod 4</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> grok-45-trailer/src/Root.tsx</p>
+                      <p class="project-note">Composition id Grok45CinematicTrailer rendered to out/grok-45-trailer.mp4; @react-three/fiber for the 3D neural-fabric scenes.</p>
+                    </article>
+
+                    <article class="project-card" id="grok-video">
+                      <div class="project-head">
+                        <h3><a href="#grok-video">Grok video</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">video · assets</p>
+                      <p class="project-purpose">Raw media asset folder holding Grok 4.5 promotional source clips — voiceover takes, a master/how-to/performance MP4 set, and a still.</p>
+                      <div class="project-stack"><span>MP4</span><span>M4A</span><span>PNG</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">Source footage / scratch takes for a Grok 4.5 video edit (8 m4a audio takes suggest multiple read-throughs).</p>
+                    </article>
+
+                    <article class="project-card" id="usa-250">
+                      <div class="project-head">
+                        <h3><a href="#usa-250">USA 250</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">video · archive</p>
+                      <p class="project-purpose">Media collection for a USA Semiquincentennial ("USA 250") project — themed speech, military, Apollo, Revolutionary War, and freedom clips with source imagery and audio.</p>
+                      <div class="project-stack"><span>MP4</span><span>JPG/PNG/WebP</span><span>MP3</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">images/ holds 15 numbered iconic U.S. historical images (Declaration, Constitution, Washington Crossing, Iwo Jima, Apollo Earthrise).</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== SCRIPTS & ARCHIVES ===== -->
+                <section class="category" id="scripts" data-reveal>
+                  <div class="category-head">
+                    <h2>Scripts &amp; Archives</h2>
+                    <span class="count">5 entries</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="chat-history">
+                      <div class="project-head">
+                        <h3><a href="#chat-history">Chat History</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">script</p>
+                      <p class="project-purpose">Analyzes a WeChat group chat JSONL export for membership, message stats, and themed keyword/crisis periods; emits many .txt reports.</p>
+                      <div class="project-stack"><span>Python 3</span><span>JSONL data</span><span>plain-text outputs</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> analyze_chat.py</p>
+                      <p class="project-note">Dataset is large — 161,580 JSONL rows / 161,417 messages across 153 unique members; many curated period files.</p>
+                    </article>
+
+                    <article class="project-card" id="mac-html-bypass">
+                      <div class="project-head">
+                        <h3><a href="#mac-html-bypass">mac_html_bypass</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">script</p>
+                      <p class="project-purpose">Single-file fullscreen iframe loader that embeds callofwar.com — a thin HTML wrapper to load the game in a restricted/Mac environment.</p>
+                      <div class="project-stack"><span>HTML</span><span>CSS (no JS)</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> index.html</p>
+                      <p class="project-note">Just 108 lines; locks viewport, hides loading indicator, embeds the game via iframe.</p>
+                    </article>
+
+                    <article class="project-card" id="jjs">
+                      <div class="project-head">
+                        <h3><a href="#jjs">jjs</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">archive</p>
+                      <p class="project-purpose">Loose media dump — no code, README, or project manifest; only a few media files (an MP4, a JPG, and an MP3).</p>
+                      <div class="project-stack"><span>MP4</span><span>JPG</span><span>MP3</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">Appears to be a personal media dump, not a code project.</p>
+                    </article>
+
+                    <article class="project-card" id="tides-zip">
+                      <div class="project-head">
+                        <h3><a href="#tides-zip">TIDES.zip</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">archive</p>
+                      <p class="project-purpose">Compressed archive (~47 KB, last modified 2026-06-07); contents not inspected for this catalog.</p>
+                      <div class="project-stack"><span>ZIP</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">48,108 bytes; not extracted — open manually if you need its contents.</p>
+                    </article>
+
+                    <article class="project-card" id="frontend-empty">
+                      <div class="project-head">
+                        <h3><a href="#frontend-empty">frontend</a></h3>
+                        <span class="project-status status-unknown">unknown</span>
+                      </div>
+                      <p class="project-type">empty</p>
+                      <p class="project-purpose">Empty placeholder directory — no files or subdirectories present.</p>
+                      <div class="project-stack"><span>n/a</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> n/a</p>
+                      <p class="project-note">Appears to be a scratch directory awaiting initialization.</p>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== THIS SITE ===== -->
+                <section class="category" id="this-site" data-reveal>
+                  <div class="category-head">
+                    <h2>This Site</h2>
+                    <span class="count">1 project</span>
+                  </div>
+                  <div class="projects-grid">
+                    <article class="project-card" id="this-site">
+                      <div class="project-head">
+                        <h3><a href="#this-site">panther114.github.io</a></h3>
+                        <span class="project-status status-active">active</span>
+                      </div>
+                      <p class="project-type">web app · docs</p>
+                      <p class="project-purpose">The deployed Panther documentation site — a static, no-build-step site styled after anthropic.com's ivory design language with a scrollspy sidebar, copy-to-clipboard code blocks, and a light/dark theme toggle. You are reading it now.</p>
+                      <div class="project-stack"><span>HTML</span><span>CSS</span><span>vanilla JS</span><span>Prism (CDN)</span><span>GitHub Pages</span></div>
+                      <p class="project-meta"><strong>Entry:</strong> index.html · docs.html · projects.html</p>
+                      <p class="project-note">Zero bundler/framework runtime; all asset paths relative; theme persisted under panther-theme localStorage key; respects prefers-color-scheme / prefers-reduced-motion.</p>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========== FOOTER ========== -->
+      <footer id="footer" class="site-footer">
+        <div class="u-container">
+          <div class="footer-brand">
+            <div>
+              <a class="nav-logo" href="index.html" aria-label="Panther home">
+                <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" width="32" height="32">
+                  <path d="M16 18c-3.6 0-6.4 2.3-6.4 5.5 0 2.3 1.9 3.7 4.1 3.7 1.5 0 2.3-.7 2.3-.7s.8.7 2.3.7c2.2 0 4.1-1.4 4.1-3.7 0-3.2-2.8-5.5-6.4-5.5z"/>
+                  <ellipse cx="9.2" cy="13.5" rx="2" ry="2.6"/>
+                  <ellipse cx="16" cy="11.5" rx="2" ry="2.6"/>
+                  <ellipse cx="22.8" cy="13.5" rx="2" ry="2.6"/>
+                </svg>
+                <span class="wordmark">Panther</span>
+              </a>
+              <p class="footer-copy">© <span data-year>2026</span> Panther. MIT Licensed.</p>
+            </div>
+            <div class="footer-social">
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12 11.5 11.5 0 0 0 8.3 23c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+              </a>
+              <a href="https://www.npmjs.com/package/@panther/core" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h20v8H2zM12 9.5v5.2l-1.6.4V11L7 11.6v3.1l-5 .7V9.5h10zm10 0v5.9l-4.6.7V11l-3.4.5v4.7l-1.6.2V9.5H22z"/></svg>
+              </a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h4>Documentation</h4>
+              <a href="docs.html">Introduction</a>
+              <a href="docs.html#getting-started">Getting Started</a>
+              <a href="docs.html#core-concepts">Core Concepts</a>
+              <a href="docs.html#api">API Reference</a>
+              <a href="docs.html#examples">Examples</a>
+              <a href="docs.html#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+              <h4>Projects</h4>
+              <a href="projects.html">All projects</a>
+              <a href="projects.html#games">Games &amp; Sims</a>
+              <a href="projects.html#web-apps">Web Apps</a>
+              <a href="projects.html#tools">Tools &amp; Libraries</a>
+              <a href="projects.html#maps">Maps &amp; Knowledge</a>
+              <a href="projects.html#video">Video &amp; Media</a>
+            </div>
+            <div class="footer-col">
+              <h4>Resources</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog</a>
+              <a href="https://github.com/panther114/panther/issues" target="_blank" rel="noopener">Issue Tracker</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+            <div class="footer-col">
+              <h4>Community</h4>
+              <a href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://x.com/pantherjs" target="_blank" rel="noopener">X / Twitter</a>
+              <a href="https://github.com/panther114/panther/discussions" target="_blank" rel="noopener">Discussions</a>
+              <a href="https://discord.gg/panther" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <a href="https://github.com/panther114/panther/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+              <a href="https://github.com/panther114/panther/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+              <a href="https://github.com/panther114/panther/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© <span data-year>2026</span> Panther — built for developers who value simplicity.</span>
+            <span>Static site · GitHub Pages</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/nav.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

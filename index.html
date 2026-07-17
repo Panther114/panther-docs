@@ -52,7 +52,10 @@
           <nav class="nav-desktop" role="navigation" aria-label="Primary">
             <ul class="nav-links">
               <li class="nav-item">
-                <a class="nav-link" href="docs.html" aria-current="page">Docs</a>
+                <a class="nav-link" href="docs.html">Docs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="projects.html">Projects</a>
               </li>
               <li class="nav-item" data-nav-dropdown>
                 <button type="button" class="nav-trigger" data-nav-trigger aria-expanded="false" aria-haspopup="true">
@@ -64,6 +67,7 @@
                 <div class="nav-dropdown-panel" role="menu">
                   <div class="nav-dropdown-label">Learn</div>
                   <a class="nav-dropdown-link" href="docs.html">Documentation<span class="desc">Guides, concepts &amp; API</span></a>
+                  <a class="nav-dropdown-link" href="projects.html">Projects catalog<span class="desc">Everything in the workspace</span></a>
                   <a class="nav-dropdown-link" href="docs.html#examples">Examples<span class="desc">Real-world patterns</span></a>
                   <a class="nav-dropdown-link" href="docs.html#api">API Reference<span class="desc">Every function &amp; type</span></a>
                   <a class="nav-dropdown-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">Changelog<span class="desc">What's new</span></a>
@@ -95,6 +99,7 @@
 
         <div class="nav-mobile-panel" id="mobile-nav-panel" data-mobile-panel hidden aria-hidden="true">
           <a class="mobile-link" href="docs.html">Docs <span class="chev">→</span></a>
+          <a class="mobile-link" href="projects.html">Projects <span class="chev">→</span></a>
           <a class="mobile-link" href="docs.html#examples">Examples <span class="chev">→</span></a>
           <a class="mobile-link" href="docs.html#api">API Reference <span class="chev">→</span></a>
           <a class="mobile-link" href="https://github.com/panther114/panther" target="_blank" rel="noopener">GitHub <span class="chev">→</span></a>
@@ -370,6 +375,51 @@ todos.set([...todos(), { id: 1, text: 'Ship it', done: false }])</code></pre>
           </div>
         </section>
 
+        <!-- ========== PROJECTS TEASER ========== -->
+        <section class="section section--alt" aria-labelledby="projects-teaser-title">
+          <div class="u-container">
+            <div class="section-head" data-reveal>
+              <span class="eyebrow">The workshop</span>
+              <h2 id="projects-teaser-title">Thirty projects, one workspace.</h2>
+              <p>
+                Beyond Panther, <code>D:\Devs</code> holds 30 entries spanning games, web apps,
+                tools, maps, and video work. Browse the full catalog — each with its stack,
+                status, and entry point.
+              </p>
+            </div>
+
+            <div class="features-grid" data-reveal data-reveal-delay="1">
+              <article class="feature-card">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                </span>
+                <h3>TomaHawk</h3>
+                <p>Deterministic 2D naval battle simulator — same seed, identical battle. Node, vanilla JS, zero deps.</p>
+              </article>
+              <article class="feature-card">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>
+                </span>
+                <h3>Project Viper</h3>
+                <p>Interactive fighter lineage tech-tree across six air forces, with field-level provenance and rembg imagery.</p>
+              </article>
+              <article class="feature-card">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+                </span>
+                <h3>Tree (OmniTree)</h3>
+                <p>A zoomable radial map of ~600,000 concepts expanding from "Existence". Canvas 2D with view-culling.</p>
+              </article>
+            </div>
+
+            <div data-reveal data-reveal-delay="2" style="margin-top: 2rem">
+              <a class="btn btn-primary" href="projects.html">
+                Browse all 30 projects <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <!-- ========== CTA BAND ========== -->
         <div class="section-space--s" aria-hidden="true"></div>
         <section class="cta-band" aria-labelledby="cta-title" data-reveal>
@@ -425,6 +475,14 @@ todos.set([...todos(), { id: 1, text: 'Ship it', done: false }])</code></pre>
               <a href="docs.html#api">API Reference</a>
               <a href="docs.html#examples">Examples</a>
               <a href="docs.html#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+              <h4>Projects</h4>
+              <a href="projects.html">All projects</a>
+              <a href="projects.html#games">Games &amp; Sims</a>
+              <a href="projects.html#web-apps">Web Apps</a>
+              <a href="projects.html#tools">Tools &amp; Libraries</a>
+              <a href="projects.html#maps">Maps &amp; Knowledge</a>
             </div>
             <div class="footer-col">
               <h4>Resources</h4>

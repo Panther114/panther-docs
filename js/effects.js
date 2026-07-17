@@ -117,8 +117,7 @@
   /* ---------- Scrollspy sidebar ---------- */
   function initScrollSpy() {
     var sidebar = document.querySelector("[data-sidebar-nav]");
-    var prose = document.querySelector("[data-docs-prose]");
-    if (!sidebar || !prose) return;
+    if (!sidebar) return;
 
     var links = Array.prototype.slice.call(sidebar.querySelectorAll(".sidebar-link"));
     var linkMap = {};
